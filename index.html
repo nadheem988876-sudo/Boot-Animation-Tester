@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c0726">
 <title>Boot Animation Tester – preview bootanimation.zip online</title>
-<meta name="description" content="Preview an Android bootanimation.zip in your browser. No flashing, no rebooting. Free and private.">
+<meta name="description" content="Preview an Android bootanimation.zip or a Samsung .qmg in your browser. No flashing, no rebooting. Free and private.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Boot Animation Tester – preview bootanimation.zip online">
-<meta property="og:description" content="Preview an Android bootanimation.zip in your browser. No flashing, no rebooting. Free and private.">
+<meta property="og:description" content="Preview an Android bootanimation.zip or a Samsung .qmg in your browser. No flashing, no rebooting. Free and private.">
 <style>
 :root{--bg:#15112b;--panel:#1d1840;--line:#33295f;--text:#ebe9f7;--muted:#9a95bd;--accent:#7b5cf0;--accent-d:#6646e0;
   --maxh:max(300px,calc(100vh - 300px))}
@@ -27,7 +27,7 @@ h1{margin:0 0 6px;font-size:22px;font-weight:600}
 .drop b{display:block;font-weight:600;word-break:break-word}
 .drop span{color:var(--muted);font-size:13px;word-break:break-word}
 .drop.compact{padding:10px 14px}
-.msg{margin:12px 0 0;padding:10px 12px;border-radius:6px;background:#3a1620;border:1px solid #7a2a3a;color:#ffd1d8;font-size:14px}
+.msg{white-space:pre-line;margin:12px 0 0;padding:10px 12px;border-radius:6px;background:#3a1620;border:1px solid #7a2a3a;color:#ffd1d8;font-size:14px}
 .msg.warn{background:#3a2d12;border-color:#7a5c1e;color:#ffe3a3}
 .stage{display:flex;justify-content:center;margin:20px 0 4px}
 .device{width:fit-content;max-width:100%;background:#0b0818;border:1px solid var(--line);position:relative}
@@ -37,7 +37,8 @@ h1{margin:0 0 6px;font-size:22px;font-weight:600}
   width:min(calc(100vw - 80px),930px,calc(var(--maxh) * var(--arn,.5625)))}
 .phone .screen{border-radius:22px}
 .box .screen{border-radius:5px}
-#cv{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+#cv,#cvgl{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+#cv[hidden],#cvgl[hidden]{display:none}
 .screen:fullscreen{width:100vw!important;height:100vh!important;max-width:none!important;aspect-ratio:auto!important;border-radius:0!important}
 .screen:-webkit-full-screen{width:100vw!important;height:100vh!important;max-width:none!important;aspect-ratio:auto!important;border-radius:0!important}
 .screen.pseudo-fs{position:fixed;inset:0;z-index:2000;width:100vw!important;height:100vh!important;max-width:none!important;aspect-ratio:auto!important;border-radius:0!important}
@@ -58,7 +59,7 @@ h1{margin:0 0 6px;font-size:22px;font-weight:600}
 .loading{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(8,5,22,.92);padding:20px;text-align:center;color:var(--muted);font-size:13px}
 .bar{width:min(240px,80%);height:6px;border-radius:3px;background:#2b2358;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--accent)}
-.recpill{position:absolute;top:max(16px,calc(env(safe-area-inset-top) + 6px));left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:6px;padding:2px 9px;border-radius:4px;background:rgba(0,0,0,.6);color:#fff;font:600 12px/1.5 ui-monospace,Menlo,Consolas,monospace;pointer-events:none}
+.recpill{position:absolute;top:max(16px,calc(env(safe-area-inset-top) + 6px));left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:6px;padding:2px 9px;border-radius:4px;background:rgba(0,0,0,.6);color:#fff;font:600 12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;pointer-events:none}
 .recpill::before{content:"";width:8px;height:8px;border-radius:50%;background:#e5484d}
 .controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 8px}
 .btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 18px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
@@ -66,6 +67,8 @@ h1{margin:0 0 6px;font-size:22px;font-weight:600}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.primary:hover:not(:disabled){background:var(--accent-d)}
 .btn:disabled{opacity:.4;cursor:default}
+.pbar{width:min(320px,100%);height:6px;margin:12px auto 0;border-radius:3px;background:#2b2358;overflow:hidden}
+.pbar i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#8f73f5,#cdbfff);transform-origin:0 50%;transform:scaleX(0);transition:transform 0ms linear}
 .recnote{margin:6px 0 0;text-align:center;color:var(--muted);font-size:13px;word-break:break-word}
 .recnote a{color:#b9a8ff;cursor:pointer;margin-left:6px;text-decoration:underline}
 .btn.on{border-color:#e5484d}
@@ -74,6 +77,9 @@ h1{margin:0 0 6px;font-size:22px;font-weight:600}
 .modal h2{margin:0 0 18px;font-size:20px;font-weight:600}
 .modal p{margin:16px 0 0;color:var(--muted);font-size:12px;word-break:break-word}
 .modal .btn{min-width:96px}
+.drop.locked{opacity:.45;cursor:default;pointer-events:none}
+.howto{margin:8px 2px 0;color:var(--muted);font-size:12px}
+.foot a.off{pointer-events:none;opacity:.4}
 .foot{margin:40px 0 0;padding-top:20px;border-top:1px solid var(--line);text-align:center}
 .foot .controls{margin:0 0 14px}
 .foot a.btn{display:inline-block;text-decoration:none;padding:11px 20px;font-size:15px}
@@ -85,13 +91,14 @@ h1{margin:0 0 6px;font-size:22px;font-weight:600}
 <body>
 <main class="wrap">
   <h1>Boot Animation Tester</h1>
-  <p class="lead">Preview an Android bootanimation.zip in your browser. No flashing, no rebooting.</p>
+  <p class="lead">Preview a boot animation .zip or a Samsung .qmg in your browser. No flashing, no rebooting.</p>
 
   <label class="drop" id="drop">
-    <input type="file" id="file" accept=".zip,application/zip,application/x-zip-compressed">
-    <b id="dropTitle">Choose a bootanimation.zip</b>
+    <input type="file" id="file" multiple accept=".zip,.qmg,.cover,application/zip,application/x-zip-compressed">
+    <b id="dropTitle">Choose a .zip or .qmg file</b>
     <span id="dropSub">or drop it on this page.</span>
   </label>
+  <p class="howto" id="howto">Note: A Samsung boot animation has 2 files, one intro and one loop. Attach both to get the full animation.</p>
   <div class="msg" id="msg" hidden></div>
 
   <section id="stageSec" hidden>
@@ -99,6 +106,7 @@ h1{margin:0 0 6px;font-size:22px;font-weight:600}
       <div class="device box" id="device">
         <div class="screen" id="screen">
           <canvas id="cv" width="16" height="16"></canvas>
+          <canvas id="cvgl" width="16" height="16" hidden></canvas>
           <button class="ctl rs" id="rsBtn" type="button" title="Restart" aria-label="Restart boot animation">
             <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4v5h-5"/></svg>
           </button>
@@ -116,8 +124,11 @@ h1{margin:0 0 6px;font-size:22px;font-weight:600}
       <button class="btn primary" id="bRestart" type="button">Restart</button>
       <button class="btn" id="bPause" type="button">Pause</button>
       <button class="btn rec" id="bRec" type="button">Record</button>
+      <button class="btn" id="bZip" type="button" hidden title="Turn this QMG into a bootanimation.zip">Save as zip</button>
     </div>
+    <div class="pbar" id="pbar" hidden><i id="pbarFill"></i></div>
     <p class="recnote" id="recNote" hidden></p>
+    <p class="recnote" id="busyNote" hidden>This may take a while to finish. How long depends on your phone's video encoder.<br>Do not exit this page</p>
   </section>
   <div class="modal" id="done" hidden role="dialog" aria-modal="true">
     <div class="card"><h2 id="doneTitle">Record finished</h2><button class="btn primary" id="doneOk" type="button">Done</button><p id="doneSub"></p></div>
@@ -142,15 +153,23 @@ let FINISH_LOOP=true;
 function parseDesc(text){
   const lines=text.replace(/^﻿/,'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   if(!lines.length) throw new Error('desc.txt is empty.');
-  const h=lines[0].match(/^(\d+)\s+(\d+)\s+(\d+)/);
+  const h=lines[0].match(/^(\d+)\s+(\d+)\s+(\d+)(.*)$/);
   if(!h) throw new Error('The first line of desc.txt must look like "WIDTH HEIGHT FPS".');
   const out={width:+h[1],height:+h[2],fps:+h[3]||30,parts:[],warnings:[]};
   if(!out.width||!out.height) throw new Error('desc.txt has a zero width or height.');
+  if(h[4].trim()) out.warnings.push('The first line of desc.txt has an extra value (like PROGRESS); it is ignored here.');
+  let extra=false;
   for(const ln of lines.slice(1)){
-    const m=ln.match(/^([pcf])\s+(\d+)\s+(\d+)\s+(\S+)(?:\s+#([0-9a-fA-F]{6}))?/);
-    if(m) out.parts.push({rawType:m[1],type:m[1]==='c'?'c':'p',count:+m[2],pause:+m[3],path:m[4],bg:m[5]?'#'+m[5]:null});
+    const m=ln.match(/^([pcf])\s+(\d+)\s+(\d+)\s+(\S+)(.*)$/);
+    if(m){
+      const colRe=/(?:^|\s)#([0-9a-fA-F]{6})(?:[0-9a-fA-F]{2})?(?=\s|$)/,col=m[5].match(colRe);
+      if(m[5].replace(colRe,'').trim()) extra=true;
+      out.parts.push({rawType:m[1],type:m[1]==='c'?'c':'p',count:+m[2],pause:+m[3],path:m[4],bg:col?'#'+col[1]:null});
+    }
+    else if(/^dynamic_colors\b/.test(ln)) out.warnings.push('desc.txt uses dynamic_colors; it is not supported here.');
     else if(ln[0]!=='#') out.warnings.push('Ignored desc.txt line: '+ln);
   }
+  if(extra) out.warnings.push('Some part lines in desc.txt have extra values (like FADE or a clock position) that are ignored here.');
   if(!out.parts.length) throw new Error('desc.txt lists no parts (lines like "p 1 0 part0").');
   if(out.parts.some(p=>p.rawType==='f')) out.warnings.push('desc.txt uses an "f" part; it is played like a normal "p" part here.');
   return out;
@@ -211,6 +230,324 @@ function collectParts(desc,base,clean){
     p.trimEntry=clean.find(e=>e.name===pre+'trim.txt')||null;
     p.audioEntry=clean.find(e=>e.name.toLowerCase()===(pre+'audio.wav').toLowerCase())||null;
   }
+}
+
+const QMG_TBL=['ffe00020fffff7e0f800ffdf00010800002108200841f7bff7df0821f7c0ffbf0041ffc008610840001f0862ffe1f79f0040f7fff8200842108207e0f79e08011061106207ffef7eef9ff801f7beefbf00220882efe0efc007df1041081f10a300421081ef9ef7e1f821f77eff9f10a21040ffbe10831020ef5def7fffdeef5e00020061f7a018c3ef7d0822ff9ef0000860e73defa00881efdf07bff77f0062fffe18a310c3088318e410600863100018a2e71cf7de1021104218c4ef3d18e3f841e75d1881e73ce7c018c2e75ef77d10a407c0f81f10c4ff7e003ff840e79f2104ffa0ffc118a1e77fefbef79d188210a1e71d1063e7a0e7e0f7c1186108a31840e73e083ff001defcf75e0060212507e10fffef5fe77eefe1e6fc10c208a200231860ef3cef3e0043f020f75d079f101fdedbef5cffe2f82220e4001e0843e7bf20e30082defbef9d1904ff7f1820e75f0063ef8021051905defd2124df1c21031080df1de6fb07be2945dedcf0210fe0e71beffff84220c2079ef8020fdf20e218e2e78007de1880dfa020c1ffbd08a410e418c1dfc0103f0003debaff7d1841e80020a1efc1ff9df78018e510e3108400812966ffdd08c318a4dedaff5edf7f1883debb2145d6bbf7bd20c31903077e0884f861e71e1001e75c0083d6ba07fe2102df8020810880df3e2946e6fd2146ef1cdf9fdf1ee73fe79e20a2d69a','ffe00020ffff0001f8000800f7dfffdff7e00021f7bf082108200841f7ff0801ffc007e0f820f80107fff7c0ffe10040001fffbff79f0840ffff00410861ef7e1082ef9ef81ff7a00001e73def9f10620860106118c307dff7beef5eefbff79ef7e1f82110a2ef7f084207e1defc1041081f0862000210812104f81fefc007e1fffeffbee75d2945ffa0f7801040d6bb004218a318e308800822ff9f0022ffc1003fffdee71d3186ef5ff7dece7a006010a1e75ef77ededc39c7f77fc63918a2efe02124108020e4006110201000efa0ff9e07c0df1cbdf81060f0004208d69b08815acb29650882ef80f840e77fa535e73ece5a21aef76018814a49efbeb5b70062f7c1083f2925e73f4a4aef3f08a0e75f1042ad7618c23126f7fe528ac61931a6d6dbff7e10c1e77eceda18c1b5b607bff83f630cde5239e7efdfef5d186110a0e79f9cf4ce9aff7f18a110210802ef7d188231660003f841f7bde71fdf7f10a307c118e194b32081bdd86b4def601083df1dff7d0863f79ddf3ef77d4228ad56f7dd20e352aab5973967c69920c28c72ff80001e39a7e6ffff5fc6590082190110634a69ef9d0843d6dcfffd738e07fe8431ffe2e7a0ef407bf0e71cff9def3defff2924a515d73e841028c27bcf1043f75e41e810c3be185aebd6dddf5f9cd4088320a2f802632ce7800083df5eefbdff5d082318801022defd18e4efde'];
+const QMG_DELTA=QMG_TBL.map(s=>{const a=new Uint16Array(256);for(let i=0;i<256;i++)a[i]=parseInt(s.substr(i*4,4),16);return a;});
+const QMG_DIR=[[-1,0],[0,-1],[-1,-1]];
+const QMG_LOOK=8,QMG_MSG='Choose one file, or an intro with its loop file.';
+const userErr=m=>{const e=new Error(m);e.show=true;return e;};
+class QBits{
+  constructor(u,o){this.u=u;this.p=o*8;}
+  bit(){const p=this.p++;return((this.u[p>>3]|0)>>(7-(p&7)))&1;}
+  get(n){const p=this.p;this.p+=n;const i=p>>3;return((((this.u[i]|0)<<8)|(this.u[i+1]|0))>>(16-(p&7)-n))&((1<<n)-1);}
+}
+class QBytes{
+  constructor(u,o){this.u=u;this.p=o;}
+  b(){return this.u[this.p++]|0;}
+  w(){const v=(this.u[this.p]|0)|((this.u[this.p+1]|0)<<8);this.p+=2;return v;}
+}
+const qle16=(u,o)=>u[o]|(u[o+1]<<8);
+const qle32=(u,o)=>(u[o]|(u[o+1]<<8)|(u[o+2]<<16)|(u[o+3]<<24))>>>0;
+function qmgNext(u8,from,qv,raw,w,h,n){
+  for(let i=from;i+24<=u8.length;i++){
+    if(u8[i]===0x51&&u8[i+1]===0x4d&&u8[i+2]===qv&&u8[i+3]===raw&&(u8[i+4]&0x80)&&qle16(u8,i+6)===w&&qle16(u8,i+8)===h&&qle16(u8,i+18)===n) return i;
+  }
+  return u8.length;
+}
+function qmgParse(u8){
+  if(u8.length<24||u8[0]!==0x51||u8[1]!==0x4d) throw new Error('Not a QMG file.');
+  const frames=[];let p=0,W=0,H=0;
+  while(p+24<=u8.length){
+    if(u8[p]!==0x51||u8[p+1]!==0x4d) break;
+    const qv=u8[p+2],raw=u8[p+3];
+    if(!(u8[p+4]&0x80)) throw userErr('Still-image QMG files are not supported.');
+    if(raw!==0&&raw!==6) throw userErr('This QMG file uses a kind of transparency that is not supported yet.');
+    if(qv!==0xb&&qv!==0xe&&qv!==0xf) throw userErr('This QMG version (0x'+qv.toString(16)+') is not supported. Supported: 0xb, 0xe and 0xf.');
+    const w=qle16(u8,p+6),h=qle16(u8,p+8),cur=qle16(u8,p+18),delay=qle16(u8,p+20);
+    if(!w||!h||w*h>16e6) throw userErr('This QMG size is not supported.');
+    let size=qv===0xb?qle32(u8,p+12):qle16(u8,p+12);
+    if(qv>0xb&&cur<=1) size*=4;
+    if(size<=24||p+size>u8.length) break;
+    if(!W){W=w;H=h;}else if(w!==W||h!==H) break;
+    frames.push({off:p,size,delay});
+    p=raw===0?p+size:qmgNext(u8,p+size,qv,raw,w,h,frames.length+1);
+  }
+  if(!frames.length) throw new Error('No frames found in this QMG.');
+  return {w:W,h:H,frames,total:qle16(u8,16)};
+}
+class QmgDecoder{
+  constructor(u8,info){
+    this.u8=u8;this.info=info;this.w=info.w;this.h=info.h;
+    this.cur=new Uint16Array(this.w*this.h);this.ref=new Uint16Array(this.w*this.h);
+    this.at=-1;this.err=null;
+  }
+  frame(i){
+    if(i<this.at) this.at=-1;
+    while(this.at<i) this.step();
+    return this.cur;
+  }
+  step(){
+    const i=this.at+1,f=this.info.frames[i];
+    const pk=this.u8.subarray(f.off,f.off+f.size);
+    if(i>0){const t=this.cur;this.cur=this.ref;this.ref=t;}
+    else{this.ref.fill(0);this.cur.fill(0);}
+    try{if(i===0) this.key(pk);else this.inter(pk);}
+    catch(e){this.err=e;}
+    this.at=i;
+  }
+  gp(buf,x,y){return x>=0&&x<this.w&&y>=0&&y<this.h?buf[y*this.w+x]:0;}
+  edge(dst,x,y,cw,ch){
+    const w=this.w;
+    for(let j=0;j<ch;j++){const v=dst[(y+j)*w+x-1];for(let i=0;i<cw;i++) dst[(y+j)*w+x+i]=v;}
+  }
+  copy(dst,ref,dx,dy,sx,sy,n){
+    const w=this.w;
+    for(let j=0;j<n;j++){
+      let d=(dy+j)*w+dx,s=(sy+j)*w+sx;
+      for(let i=0;i<n;i++) dst[d++]=ref[s++];
+    }
+  }
+  key(pk){
+    const w=this.w,h=this.h,dst=this.cur,hs=24,qv=pk[2],f5=pk[5];
+    if(pk.length<hs+8) throw new Error('short');
+    const s1=qle32(pk,hs),s3=qle32(pk,hs+4);
+    if(s1<hs+8||s1>pk.length||s3<hs+8||s3>pk.length) throw new Error('bad offsets');
+    if(f5&0x80) throw new Error('extra exception');
+    const g1=new QBits(pk,hs+8),g2=new QBits(pk,s1),g3=new QBytes(pk,s3);
+    let delta;
+    if(qv>0xb&&(f5&0x10)){
+      const sg=new Uint8Array(512),loc=new Uint16Array(512);
+      for(let i=0;i<512;i++) sg[i]=g3.b();
+      for(let i=0;i<512;i++){const v=g3.w();loc[i]=sg[i]?v:-v;}
+      delta=loc.subarray(1);
+    }else delta=QMG_DELTA[qv!==0xb?1:0];
+    for(let y=0;y<h;y+=4){
+      for(let x=0;x<w;x+=4){
+        const mode=g1.get(2);
+        if(mode<3){
+          const cbp=g3.w(),dx=QMG_DIR[mode][0],dy=QMG_DIR[mode][1];
+          let k=0;
+          for(let j=0;j<4;j++){
+            for(let i=0;i<4;i++){
+              if(x+i>=w||y+j>=h) continue;
+              const di=(y+j)*w+x+i;
+              if(cbp&(1<<k)) dst[di]=this.gp(dst,x+i+dx,y+j+dy);
+              else{
+                const nb=g2.get(3);
+                if(nb===7) dst[di]=g3.w();
+                else dst[di]=this.gp(dst,x+i+dx,y+j+dy)+delta[g1.get(nb+1)+(2<<nb)-2];
+              }
+              k++;
+            }
+          }
+        }else if(x>0) this.edge(dst,x,y,Math.min(w-x,4),Math.min(h-y,4));
+      }
+    }
+  }
+  pix(g1,g2,delta,dst,di,ref,rx,ry){
+    if(g1.bit()){dst[di]=this.gp(ref,rx,ry);return;}
+    const nb=g1.get(3);
+    if(nb===7){dst[di]=g2.w();return;}
+    dst[di]=this.gp(ref,rx,ry)+delta[g1.get(nb+1)+(2<<nb)-2];
+  }
+  blk3(g1,g2,x,y,mvx,mvy,delta,qp){
+    const w=this.w,h=this.h,dst=this.cur,ref=this.ref;
+    const mode=g1.get(3);
+    if(qp!==0&&!g1.bit()) throw new Error('qp');
+    if(mode<3){
+      const dx=QMG_DIR[mode][0],dy=QMG_DIR[mode][1];
+      for(let j=0;j<4;j++) for(let i=0;i<4;i++) this.pix(g1,g2,delta,dst,(y+j)*w+x+i,dst,x+i+dx,y+j+dy);
+    }else if(mode===3){
+      if(x>0) this.edge(dst,x,y,4,4);
+    }else if(mode===4){
+      for(let j=0;j<4;j++) for(let i=0;i<4;i++) this.pix(g1,g2,delta,dst,(y+j)*w+x+i,ref,x+i,y+j);
+    }else if(mode===5){
+      this.copy(dst,ref,x,y,x,y,4);
+    }else if(mode===6){
+      for(let j=0;j<4;j++) for(let i=0;i<4;i++) this.pix(g1,g2,delta,dst,(y+j)*w+x+i,ref,x+i+mvx,y+j+mvy);
+    }else if(x+mvx>=0&&x+mvx+4<=w&&y+mvy>=0&&y+mvy+4<=h){
+      this.copy(dst,ref,x,y,x+mvx,y+mvy,4);
+    }
+  }
+  blk2(g1,g2,x,y,delta,qp){
+    const w=this.w,dst=this.cur;
+    const mode=g1.get(2);
+    if(qp!==0&&!g1.bit()) throw new Error('qp');
+    if(mode<3){
+      const dx=QMG_DIR[mode][0],dy=QMG_DIR[mode][1];
+      for(let j=0;j<4;j++) for(let i=0;i<4;i++) this.pix(g1,g2,delta,dst,(y+j)*w+x+i,dst,x+i+dx,y+j+dy);
+    }else if(x>0) this.edge(dst,x,y,4,4);
+  }
+  mb(g1,g2,x,y,delta,qp){
+    const w=this.w,h=this.h,dst=this.cur,ref=this.ref;
+    if(g1.bit()){
+      if(g1.bit()){this.copy(dst,ref,x,y,x,y,16);return;}
+      let mvx=0,mvy=0;
+      if(!g1.bit()){
+        mvx=g1.get(8)-0x7f;mvy=g1.get(7)-0x3f;
+        if(x+mvx<0||x+mvx+16>w||y+mvy<0||y+mvy+16>h) throw new Error('offscreen mv');
+        if(g1.bit()){this.copy(dst,ref,x,y,x+mvx,y+mvy,16);return;}
+      }
+      for(let j=0;j<16;j+=4) for(let i=0;i<16;i+=4) this.blk3(g1,g2,x+i,y+j,mvx,mvy,delta,qp);
+    }else{
+      for(let j=0;j<16;j+=4) for(let i=0;i<16;i+=4) this.blk2(g1,g2,x+i,y+j,delta,qp);
+    }
+  }
+  mbEdge(g1,g2,xp,yp,delta){
+    const w=this.w,h=this.h,dst=this.cur;
+    if(g1.bit()) throw new Error('skip edge');
+    const ye=Math.min(yp+16,h),xe=Math.min(xp+16,w);
+    for(let y=yp;y<ye;y+=4){
+      for(let x=xp;x<xe;x+=4){
+        if(x+4<=w&&y+4<=h){
+          const mode=g1.get(2);
+          if(mode<3){
+            const dx=QMG_DIR[mode][0],dy=QMG_DIR[mode][1];
+            for(let j=0;j<4;j++) for(let i=0;i<4;i++){
+              if(x+i<w&&y+j<h) this.pix(g1,g2,delta,dst,(y+j)*w+x+i,dst,x+i+dx,y+j+dy);
+            }
+          }else if(x>0) this.edge(dst,x,y,Math.min(w-x,4),Math.min(h-y,4));
+        }else{
+          for(let j=0;j<4;j++) for(let i=0;i<4;i++){
+            if(x+i<w&&y+j<h) dst[(y+j)*w+x+i]=g2.w();
+          }
+        }
+      }
+    }
+  }
+  inter(pk){
+    const w=this.w,h=this.h,hs=24,qv=pk[2],qp=pk[4]&0x1f;
+    if(pk.length<hs+8) throw new Error('short');
+    const s1=qle32(pk,hs);
+    if(s1<hs+8||s1>pk.length) throw new Error('bad offsets');
+    const g1=new QBits(pk,hs+8),g2=new QBytes(pk,s1),delta=QMG_DELTA[qv!==0xb?1:0];
+    for(let y=0;y<h;y+=16){
+      for(let x=0;x<w;x+=16){
+        if(w-x>=16&&h-y>=16) this.mb(g1,g2,x,y,delta,qp);
+        else this.mbEdge(g1,g2,x,y,delta);
+      }
+    }
+  }
+}
+const QMG_LUT=(()=>{
+  const l=new Uint32Array(65536);
+  for(let v=0;v<65536;v++){
+    const r=(v>>11)&31,g=(v>>5)&63,b=v&31;
+    l[v]=(0xff000000|((((b<<3)|(b>>2))&255)<<16)|((((g<<2)|(g>>4))&255)<<8)|(((r<<3)|(r>>2))&255))>>>0;
+  }
+  return l;
+})();
+class QmgSource{
+  constructor(name,u8){
+    this.name=name;this.u8=u8;this.size=u8.length;this.info=qmgParse(u8);this.dec=new QmgDecoder(u8,this.info);
+    this.chain=Promise.resolve();this.img=null;this.img32=null;
+  }
+  pixels(i){
+    const job=this.chain.then(()=>new Promise(r=>setTimeout(r,0))).then(()=>{
+      const src=this.dec.frame(i),pool=this.pool||(this.pool=[]);
+      const px=pool.pop()||new Uint16Array(src.length);
+      px.set(src);
+      this.dec.err=null;
+      let open=true;
+      return {px,width:this.info.w,height:this.info.h,close(){if(open){open=false;if(pool.length<40) pool.push(px);}}};
+    });
+    this.chain=job.catch(()=>{});
+    return job;
+  }
+  bitmap(i){
+    const job=this.chain.then(()=>{
+      if(!this.img){this.img=new ImageData(this.info.w,this.info.h);this.img32=new Uint32Array(this.img.data.buffer);}
+      const src=this.dec.frame(i),out=this.img32;
+      for(let k=0;k<src.length;k++) out[k]=QMG_LUT[src[k]];
+      this.dec.err=null;
+      return createImageBitmap(this.img);
+    });
+    this.chain=job.catch(()=>{});
+    return job;
+  }
+}
+let lastQmg=null;
+const QMG_LOOP_T=0.5,QMG_SEAM_T=0.5;
+function qmgDist(a,b){
+  let s=0,n=0;
+  for(let i=0;i<a.length;i+=5){
+    const x=a[i],y=b[i];
+    s+=Math.abs(((x>>11)&31)-((y>>11)&31))*8.23+Math.abs(((x>>5)&63)-((y>>5)&63))*4.05+Math.abs((x&31)-(y&31))*8.23;n+=3;
+  }
+  return n?s/n:0;
+}
+async function qmgSig(x){
+  if(x.sig) return x.sig;
+  const info=qmgParse(x.u8),dec=new QmgDecoder(x.u8,info);
+  const first=Uint16Array.from(dec.frame(0));
+  const bad=[];
+  if(dec.err){bad.push(1);dec.err=null;}
+  let t=performance.now();
+  for(let i=1;i<info.frames.length;i++){
+    dec.frame(i);
+    if(dec.err){bad.push(i+1);dec.err=null;}
+    if(performance.now()-t>50){await new Promise(r=>setTimeout(r,0));t=performance.now();}
+  }
+  const last=Uint16Array.from(dec.cur);
+  x.sig={w:info.w,h:info.h,first,last,bad,closure:qmgDist(last,first)};
+  return x.sig;
+}
+async function qmgRoles(a,b,strict){
+  const sa=await qmgSig(a),sb=await qmgSig(b);
+  if(sa.w!==sb.w||sa.h!==sb.h) return null;
+  const ab=qmgDist(sa.last,sb.first)<QMG_SEAM_T,ba=qmgDist(sb.last,sa.first)<QMG_SEAM_T;
+  const la=sa.closure<QMG_LOOP_T,lb=sb.closure<QMG_LOOP_T;
+  let loop;
+  if(la!==lb){
+    loop=la?a:b;
+    if(strict&&!(loop===b?ab:ba)) return null;
+  }else if(ab!==ba) loop=ab?b:a;
+  else return null;
+  return loop===a?{intro:b,loop:a}:{intro:a,loop:b};
+}
+async function qmgSources(files){
+  let list=[];
+  for(const f of files) list.push({name:f.name,u8:new Uint8Array(await f.arrayBuffer())});
+  if(list.length>2) throw userErr(QMG_MSG);
+  if(list.length===1&&lastQmg&&lastQmg.length===1){
+    el.dropSub.textContent='Checking the frames…';
+    if(await qmgRoles(lastQmg[0],list[0],true)) list=[lastQmg[0],list[0]];
+  }
+  if(list.length===2){
+    const ia=qmgParse(list[0].u8),ib=qmgParse(list[1].u8);
+    if(ia.w!==ib.w||ia.h!==ib.h) throw userErr('The two files have different sizes.');
+    el.dropSub.textContent='Checking which file is the intro and which is the loop…';
+    const r=await qmgRoles(list[0],list[1],false);
+    if(!r) throw userErr(QMG_MSG);
+    r.intro.loop=false;r.loop.loop=true;
+    list=[r.intro,r.loop];
+  }else{
+    el.dropSub.textContent='Checking the frames…';
+    list[0].loop=(await qmgSig(list[0])).closure<QMG_LOOP_T;
+  }
+  const srcs=list.map(x=>{const q=new QmgSource(x.name,x.u8);q.loop=x.loop;q.sig=x.sig;return q;});
+  if(srcs.length===2&&(srcs[0].info.w!==srcs[1].info.w||srcs[0].info.h!==srcs[1].info.h)) throw userErr('The two files have different sizes.');
+  for(const s of srcs){
+    s.dec.frame(0);
+    if(s.dec.err) throw userErr('This kind of QMG file is not supported.');
+    s.dec.at=-1;
+  }
+  lastQmg=list;
+  return srcs;
+}
+function qmgDesc(srcs){
+  const W=srcs[0].info.w,H=srcs[0].info.h;
+  const dl=srcs.flatMap(s=>s.info.frames.map(f=>f.delay)).find(v=>v>0);
+  const warns=[];let damaged=false;
+  for(const s of srcs){
+    const nb=s.sig?s.sig.bad.length:0;
+    if(nb){damaged=true;warns.push(s.name+': '+nb+(nb===1?' frame':' frames')+' could not be decoded; this file may be damaged or unsupported, and frames from '+s.sig.bad[0]+' onward may be wrong.');}
+    if(s.info.total>s.info.frames.length){damaged=true;warns.push(s.name+': only '+s.info.frames.length+' of '+s.info.total+' frames were found, so this file looks cut short.');}
+  }
+  return {width:W,height:H,fps:dl?Math.max(1,Math.round(1000/dl)):12,warnings:warns,damaged,
+    parts:srcs.map(s=>({rawType:'p',type:'p',count:s.loop?0:1,pause:0,path:s.name,bg:null,files:[],trimEntry:null,audioEntry:null,
+      frames:s.info.frames.map((f,i)=>({q:{s,i},name:String(i),bmp:null,loading:null,err:false,used:0,tx:0,ty:0,tw:W,th:H}))}))};
 }
 
 function* sequence(){
@@ -274,8 +611,9 @@ function sttsBox(deltas){
 const stscBox=n=>mkBox('stsc',[0,0,0,0],be32(1),be32(1),be32(n),be32(1));
 const stszBox=sizes=>mkBox('stsz',[0,0,0,0],be32(0),be32(sizes.length),u32list(sizes));
 const stcoBox=off=>mkBox('stco',[0,0,0,0],be32(1),be32(off));
-const tkhdBox=(id,ms,vol,w,h)=>mkBox('tkhd',[0,0,0,3],be32(0),be32(0),be32(id),be32(0),be32(ms),zeros(8),be16(0),be16(0),be16(vol),be16(0),MATRIX,be32(w*65536),be32(h*65536));
-const mdhdBox=(ts,dur)=>mkBox('mdhd',[0,0,0,0],be32(0),be32(0),be32(ts),be32(dur),be16(0x55C4),be16(0));
+const mp4Time=()=>Math.floor(Date.now()/1000)+2082844800;
+const tkhdBox=(id,ms,vol,w,h)=>mkBox('tkhd',[0,0,0,3],be32(mp4Time()),be32(mp4Time()),be32(id),be32(0),be32(ms),zeros(8),be16(0),be16(0),be16(vol),be16(0),MATRIX,be32(w*65536),be32(h*65536));
+const mdhdBox=(ts,dur)=>mkBox('mdhd',[0,0,0,0],be32(mp4Time()),be32(mp4Time()),be32(ts),be32(dur),be16(0x55C4),be16(0));
 const hdlrBox=(type,name)=>mkBox('hdlr',[0,0,0,0],be32(0),fourcc(type),zeros(12),[...name].map(c=>c.charCodeAt(0)),[0]);
 const dinfBox=()=>mkBox('dinf',mkBox('dref',[0,0,0,0],be32(1),mkBox('url ',[0,0,0,1])));
 function esdsBox(asc){
@@ -307,7 +645,7 @@ function buildMp4(o){
       const aStbl=mkBox('stbl',mkBox('stsd',[0,0,0,0],be32(1),mp4a),sttsBox(audio.frames.map(()=>1024)),stscBox(audio.frames.length),stszBox(audio.frames.map(f=>f.length)),stcoBox(aOff));
       aTrak=mkBox('trak',tkhdBox(2,aMs,0x0100,0,0),mkBox('mdia',mdhdBox(audio.rate,audio.frames.length*1024),hdlrBox('soun','SoundHandler'),mkBox('minf',mkBox('smhd',[0,0,0,0],be16(0),be16(0)),dinfBox(),aStbl)));
     }
-    const mvhd=mkBox('mvhd',[0,0,0,0],be32(0),be32(0),be32(1000),be32(movMs),be32(0x10000),be16(0x0100),be16(0),zeros(8),MATRIX,zeros(24),be32(audio?3:2));
+    const mvhd=mkBox('mvhd',[0,0,0,0],be32(mp4Time()),be32(mp4Time()),be32(1000),be32(movMs),be32(0x10000),be16(0x0100),be16(0),zeros(8),MATRIX,zeros(24),be32(audio?3:2));
     return mkBox('moov',mvhd,vTrak,aTrak);
   };
   let moov=make(0,0);
@@ -337,13 +675,110 @@ function mixAudio(starts,seconds){
 }
 
 const el={};
-['drop','file','dropTitle','dropSub','msg','stageSec','device','screen','cv','rsBtn','fsBtn','recPill','loading','barFill','loadTxt','bRestart','bPause','bRec','recNote','done','doneTitle','doneSub','doneOk'].forEach(id=>el[id]=document.getElementById(id));
+['drop','file','dropTitle','dropSub','msg','stageSec','device','screen','cv','cvgl','rsBtn','fsBtn','recPill','loading','barFill','loadTxt','bRestart','bPause','bRec','bZip','recNote','done','doneTitle','doneSub','doneOk','howto','busyNote','pbar','pbarFill'].forEach(id=>el[id]=document.getElementById(id));
+const NOTE=el.howto.textContent;
+const setNote=t=>{el.howto.textContent=t||NOTE;el.howto.hidden=false;};
+const hideNote=()=>{el.howto.hidden=true;};
 const fmt=ms=>{const s=Math.max(0,ms)/1000;return Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0');};
 
 const BOOT_MS=20000;
 const HOLD_MS=700;
 const LOOKAHEAD=28,MAXPAR=4,PRELOAD_BUDGET=450e6,STREAM_BUDGET=250e6;
 let anim=null,ctx=null,loadId=0;
+const G={ok:false,tried:false,on:false,gl:null,tex:null,tw:0,th:0};
+const VS='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const FS='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,u).rgb;float r=floor(c.r*31.+.5),g=floor(c.g*63.+.5),b=floor(c.b*31.+.5);gl_FragColor=vec4((r*8.+floor(r/4.))/255.,(g*4.+floor(g/16.))/255.,(b*8.+floor(b/4.))/255.,1.);}';
+function glInit(){
+  if(G.tried) return G.ok;
+  G.tried=true;
+  try{
+    const gl=el.cvgl.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true});
+    if(!gl) return false;
+    const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error('shader');return s;};
+    const pr=gl.createProgram();
+    gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));
+    gl.bindAttribLocation(pr,0,'p');gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) throw new Error('link');
+    gl.useProgram(pr);
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT,2);
+    gl.uniform1i(gl.getUniformLocation(pr,'t'),0);
+    G.gl=gl;G.tex=tex;G.ok=true;
+    el.cvgl.addEventListener('webglcontextlost',e=>{e.preventDefault();glFail();});
+  }catch(e){G.ok=false;}
+  return G.ok;
+}
+function glFail(){
+  G.ok=false;
+  if(anim) anim.gpu=false;
+  syncGpu();
+}
+function glBlack(){
+  try{const gl=G.gl;gl.viewport(0,0,el.cvgl.width,el.cvgl.height);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);}catch(e){glFail();}
+}
+function glDraw(b){
+  try{
+    const gl=G.gl;
+    gl.viewport(0,0,el.cvgl.width,el.cvgl.height);
+    gl.bindTexture(gl.TEXTURE_2D,G.tex);
+    if(G.tw!==b.width||G.th!==b.height){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,b.width,b.height,0,gl.RGB,gl.UNSIGNED_SHORT_5_6_5,b.px);G.tw=b.width;G.th=b.height;}
+    else gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,b.width,b.height,gl.RGB,gl.UNSIGNED_SHORT_5_6_5,b.px);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    if(gl.isContextLost()) glFail();
+  }catch(e){glFail();}
+}
+async function pickPath(id){
+  const A=anim;
+  try{
+    const s=A.parts[0].frames[0].q.s,info=s.info,W=info.w,H=info.h;
+    const dec=new QmgDecoder(s.u8,info);
+    const img=new ImageData(W,H),o=new Uint32Array(img.data.buffer),px=new Uint16Array(W*H);
+    const wait=()=>new Promise(r=>{let d=false;const f=()=>{if(!d){d=true;r();}};requestAnimationFrame(f);setTimeout(f,200);});
+    const t2=[],tg=[];
+    el.cv.hidden=false;el.cvgl.hidden=true;
+    for(let i=0;i<5;i++){
+      if(id!==loadId||anim!==A) return;
+      const src=dec.frame(i);
+      const t=performance.now();
+      for(let k=0;k<src.length;k++) o[k]=QMG_LUT[src[k]];
+      const bm=await createImageBitmap(img);
+      ctx.drawImage(bm,0,0);bm.close();
+      await wait();
+      if(i) t2.push(performance.now()-t);
+    }
+    el.cv.hidden=true;el.cvgl.hidden=false;
+    for(let i=0;i<5;i++){
+      if(id!==loadId||anim!==A) return;
+      const src=dec.frame(i);
+      const t=performance.now();
+      px.set(src);glDraw({px,width:W,height:H});G.gl.finish();
+      await wait();
+      if(i) tg.push(performance.now()-t);
+    }
+    const med=a=>a.sort((x,y)=>x-y)[a.length>>1];
+    A.gpu=G.ok&&med(tg)<=med(t2)*0.85;
+  }catch(e){A.gpu=false;}
+  finally{
+    if(anim===A) syncGpu();
+    el.cv.hidden=G.on;el.cvgl.hidden=!G.on;
+  }
+}
+function syncGpu(){
+  const want=!!(G.ok&&anim&&anim.gpu&&!recording());
+  if(want===G.on) return;
+  G.on=want;
+  if(anim){for(const f of anim.decoded){try{f.bmp.close();}catch(e){}f.bmp=null;}anim.decoded.clear();}
+  el.cvgl.hidden=!want;el.cv.hidden=want;
+  if(anim&&!P.running&&P.cur.pi>=0&&anim.parts[P.cur.pi]){
+    const part=anim.parts[P.cur.pi],fr=part.frames[P.cur.fi];
+    if(fr) decodeNow(fr).then(()=>{if(anim&&G.on===want&&fr.bmp&&!P.running) draw(part,fr);});
+  }
+}
 function newPlayer(){return{gen:null,held:null,running:false,paused:false,finished:false,vnow:0,last:0,nextAt:0,elapsed:0,
   cur:{pi:-1,r:0,fi:0},ctrl:{bootComplete:false,bootAt:null,iterDone:0,curPart:-1},stalls:0,shown:0,raf:0};}
 let P=newPlayer();
@@ -362,6 +797,7 @@ function playAudio(part){
 function stopAudio(){for(const s of sources){try{s.stop();}catch(e){}}sources.clear();}
 
 async function decodeFrame(A,fr){
+  if(fr.q) return G.on?fr.q.s.pixels(fr.q.i):fr.q.s.bitmap(fr.q.i);
   const data=await zipData(A.u8,fr.e);
   const ext=fr.name.slice(fr.name.lastIndexOf('.')+1).toLowerCase();
   const blob=new Blob([data],{type:ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg'});
@@ -372,7 +808,7 @@ function decodeNow(fr){
   if(fr.bmp||fr.err) return Promise.resolve();
   if(fr.loading) return fr.loading;
   const A=anim;A.inflight++;
-  fr.loading=decodeFrame(A,fr).then(b=>{fr.bmp=b;A.decoded.add(fr);},()=>{fr.err=true;}).finally(()=>{fr.loading=null;A.inflight--;});
+  fr.loading=decodeFrame(A,fr).then(b=>{if(b&&!!b.px!==G.on){try{b.close();}catch(e){}return;}fr.bmp=b;A.decoded.add(fr);},()=>{fr.err=true;}).finally(()=>{fr.loading=null;A.inflight--;});
   return fr.loading;
 }
 async function preload(list,onProg){
@@ -382,7 +818,7 @@ async function preload(list,onProg){
 }
 function prefetch(){
   if(anim.mode!=='stream'||P.cur.pi<0) return;
-  const frames=predict(P.cur,LOOKAHEAD).map(([a,b])=>anim.parts[a].frames[b]);
+  const frames=predict(P.cur,anim.look).map(([a,b])=>anim.parts[a].frames[b]);
   for(const f of frames){
     if(anim.inflight>=MAXPAR) break;
     if(!f.bmp&&!f.loading&&!f.err) decodeNow(f);
@@ -402,6 +838,7 @@ function unloadAnim(){
 }
 
 function draw(part,fr){
+  if(G.on){if(fr.bmp&&fr.bmp.px) glDraw(fr.bmp);else glBlack();return;}
   ctx.fillStyle=part.bg||'#000';ctx.fillRect(0,0,el.cv.width,el.cv.height);
   if(fr.bmp) ctx.drawImage(fr.bmp,fr.tx,fr.ty,fr.tw,fr.th);
 }
@@ -454,6 +891,7 @@ function start(){
   cancelAnimationFrame(P.raf);stopAudio();
   P=newPlayer();P.gen=sequence();P.running=true;
   ctx.fillStyle='#000';ctx.fillRect(0,0,el.cv.width,el.cv.height);
+  if(G.on) glBlack();
   recFrame();
   if(actx&&actx.state==='suspended') ensureAudio();
   P.raf=requestAnimationFrame(tick);
@@ -476,7 +914,7 @@ function restart(){
   ensureAudio();start();
 }
 
-const R={rec:null,job:null,stream:null,track:null,dest:null,chunks:[],t0:0,vt:0,timer:0,url:null,name:'',discard:false,stopping:false,mime:'',ext:'mp4',wake:null,stat:null,bps:0};
+const R={rec:null,job:null,stream:null,track:null,dest:null,chunks:[],t0:0,vt:0,total:0,timer:0,url:null,name:'',discard:false,stopping:false,mime:'',ext:'mp4',wake:null,stat:null,bps:0};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const hasWebCodecs=()=>typeof VideoEncoder==='function'&&typeof VideoFrame==='function';
 const hasLiveCapture=()=>typeof MediaRecorder!=='undefined'&&typeof el.cv.captureStream==='function';
@@ -488,17 +926,39 @@ function releaseAwake(){try{if(R.wake) R.wake.release();}catch(e){}R.wake=null;}
 
 function clearSave(){
   if(R.url){try{URL.revokeObjectURL(R.url);}catch(e){}R.url=null;}
-  R.blob=null;R.name='';
+  R.blob=null;R.name='';R.title='';
   el.recNote.hidden=true;
+}
+function setBar(pc,ms){
+  if(pc==null){el.pbar.hidden=true;el.pbarFill.style.transform='scaleX(0)';R.up=0;return;}
+  el.pbar.hidden=false;
+  el.pbarFill.style.transitionDuration=(ms||0)+'ms';
+  el.pbarFill.style.transform='scaleX('+Math.min(1,Math.max(0,pc/100))+')';
+}
+function barTo(p){
+  const n=performance.now(),g=Math.min(150,n-(R.up||n));
+  R.up=n;setBar(p,g);
 }
 function updateRecUI(){
   if(!recording()) return;
+  if(R.job&&R.total){
+    if(R.fin) return;
+    const fr=Math.min(.99,R.vt*anim.fps/R.total);
+    const pc=Math.round(fr*100);
+    barTo(fr*100);
+    if(pc===R.pc) return;
+    R.pc=pc;
+    el.recPill.textContent='REC '+pc+'%';
+    el.bRec.textContent='Recording… '+pc+'%';
+    return;
+  }
+  setBar(null);
   const t=fmt(R.job?R.vt*1000:performance.now()-R.t0);
   el.recPill.textContent='REC '+t;
   el.bRec.textContent='Recording… '+t;
 }
 function beginRecUI(note){
-  clearSave();holdAwake();
+  clearSave();holdAwake();R.pc=-1;R.fin=false;
   el.recPill.hidden=false;el.bRec.classList.add('on');
   el.recNote.textContent=note;el.recNote.hidden=false;
   clearInterval(R.timer);R.timer=setInterval(updateRecUI,200);
@@ -506,7 +966,7 @@ function beginRecUI(note){
 }
 function endRecUI(){
   clearInterval(R.timer);releaseAwake();
-  el.recPill.hidden=true;el.bRec.classList.remove('on');el.bRec.textContent='Record';
+  el.recPill.hidden=true;el.bRec.classList.remove('on');el.bRec.textContent='Record';setBar(null);R.pc=-1;R.fin=false;
   updateButtons();
 }
 function showDone(title,sub){el.doneTitle.textContent=title;el.doneSub.textContent=sub;el.done.hidden=false;try{el.doneOk.focus();}catch(e){}}
@@ -514,6 +974,7 @@ el.doneOk.addEventListener('click',()=>{el.done.hidden=true;});
 el.done.addEventListener('click',e=>{if(e.target===el.done) el.done.hidden=true;});
 const cleanName=n=>String(n).replace(/[\\/:*?"<>|\x00-\x1f]+/g,'_').trim();
 const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds());};
+const saveStem=()=>cleanName((anim.name||'bootanimation').replace(/\.(zip|qmg)$/i,'').replace(/\.qmg\.cover$/i,'')).replace(/^[.\s]+/,'').slice(0,80).trim()||'bootanimation';
 async function appSave(){
   const blob=R.blob,name=cleanName(R.name||'boot-animation_recording.mp4');
   if(!blob) return;
@@ -531,8 +992,8 @@ async function appSave(){
     }
   }catch(e){ok=false;}
   try{if(Android.end()===false) ok=false;}catch(e){}
-  if(ok) showDone('Record finished','Saved to Downloads/'+shown);
-  else showDone('Could not save','The video could not be written to Downloads.');
+  if(ok) showDone(R.title||'Record finished','Saved to Downloads/'+shown);
+  else showDone('Could not save',(R.title?'The zip':'The video')+' could not be written to Downloads.');
 }
 function autoSave(){
   if(window.Android&&Android.begin){appSave();return;}
@@ -541,20 +1002,177 @@ function autoSave(){
     a.href=R.url;a.download=R.name;a.style.display='none';
     document.body.appendChild(a);a.click();
     setTimeout(()=>a.remove(),1500);
-    showDone('Record finished','Saved as '+cleanName(R.name));
+    showDone(R.title||'Record finished','Saved as '+cleanName(R.name));
   }catch(e){}
+}
+async function fixWebmDuration(blob,ms){
+  try{
+    const u=new Uint8Array(await blob.arrayBuffer());
+    const sz=p=>{let b=u[p],n=1,m=128;while(n<9&&!(b&m)){n++;m>>=1;}if(n>8) return null;let v=b&(m-1),all=v===m-1;for(let i=1;i<n;i++){v=v*256+u[p+i];if(u[p+i]!==255) all=false;}return{n,v,all};};
+    const eid=p=>{let b=u[p],n=1,m=128;while(n<5&&!(b&m)){n++;m>>=1;}if(n>4) return null;let v=0;for(let i=0;i<n;i++) v=v*256+u[p+i];return{n,v};};
+    const put=(pos,n,v)=>{for(let i=n-1;i>=0;i--){u2[pos+i]=v%256;v=Math.floor(v/256);}u2[pos]|=128>>(n-1);};
+    let p=0,e=eid(p),s=e&&sz(p+e.n);
+    if(!e||!s||e.v!==0x1A45DFA3) return blob;
+    p+=e.n+s.n+s.v;
+    e=eid(p);s=e&&sz(p+e.n);
+    if(!e||!s||e.v!==0x18538067) return blob;
+    const seg={pos:p+e.n,n:s.n,v:s.v,all:s.all};
+    let q=p+e.n+s.n,info=null;
+    while(q<u.length){
+      const c=eid(q),cs=c&&sz(q+c.n);
+      if(!c||!cs||cs.all||c.v===0x1F43B675||c.v===0x114D9B74||c.v===0x1C53BB6B) break;
+      if(c.v===0x1549A966){info={pos:q,idn:c.n,sn:cs.n,size:cs.v,body:q+c.n+cs.n};break;}
+      q+=c.n+cs.n+cs.v;
+    }
+    if(!info) return blob;
+    const end=info.body+info.size;
+    let r=info.body,scale=1e6,durAt=-1,durLen=0;
+    while(r<end){
+      const c=eid(r),cs=c&&sz(r+c.n);
+      if(!c||!cs) return blob;
+      const d=r+c.n+cs.n;
+      if(c.v===0x2AD7B1){let v=0;for(let i=0;i<cs.v;i++) v=v*256+u[d+i];scale=v||1e6;}
+      if(c.v===0x4489){durAt=d;durLen=cs.v;}
+      r=d+cs.v;
+    }
+    const ticks=ms*1e6/scale;
+    if(durAt>=0){
+      const o=new Uint8Array(u),dv=new DataView(o.buffer);
+      if(durLen===8) dv.setFloat64(durAt,ticks,false);
+      else if(durLen===4) dv.setFloat32(durAt,ticks,false);
+      else return blob;
+      return new Blob([o],{type:blob.type});
+    }
+    const lim=Math.pow(2,7*info.sn)-2;
+    if(info.size+11>lim) return blob;
+    if(!seg.all&&seg.v+11>Math.pow(2,7*seg.n)-2) return blob;
+    const u2=new Uint8Array(u.length+11);
+    u2.set(u.subarray(0,end),0);
+    u2[end]=0x44;u2[end+1]=0x89;u2[end+2]=0x88;
+    new DataView(u2.buffer).setFloat64(end+3,ticks,false);
+    u2.set(u.subarray(end),end+11);
+    put(info.pos+info.idn,info.sn,info.size+11);
+    if(!seg.all) put(seg.pos,seg.n,seg.v+11);
+    return new Blob([u2],{type:blob.type});
+  }catch(e){return blob;}
 }
 function finishRecording(blob,ext,secs,extra){
   endRecUI();
   if(!blob||!anim){el.recNote.hidden=true;return;}
   const W=el.cv.width,H=el.cv.height;
   R.url=URL.createObjectURL(blob);R.blob=blob;
-  const stem=cleanName((anim.name||'bootanimation').replace(/\.zip$/i,'')).replace(/^[.\s]+/,'').slice(0,80).trim()||'bootanimation';
-  R.name=stem+'_recording_'+stamp()+'.'+ext;
+  R.name=saveStem()+'_recording_'+stamp()+'.'+ext;
   const size=blob.size<1048576?Math.max(1,Math.round(blob.size/1024))+' KB':(blob.size/1048576).toFixed(1)+' MB';
   el.recNote.textContent='Recorded '+W+' × '+H+' · '+secs.toFixed(1)+' s · '+size+' · '+ext.toUpperCase()+(extra?' · '+extra:'');
   el.recNote.hidden=false;
   autoSave();
+}
+
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++) c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+const crc32=u=>{let c=0xffffffff;for(let i=0;i<u.length;i++) c=CRC_T[(c^u[i])&255]^(c>>>8);return(c^0xffffffff)>>>0;};
+function zipStore(files){
+  const te=new TextEncoder(),d=new Date();
+  const dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xffff;
+  const dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xffff;
+  const parts=[],cen=[];let off=0;
+  for(const f of files){
+    const nm=te.encode(f.name),crc=crc32(f.data),n=f.data.length;
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(10,dt,true);lh.setUint16(12,dd,true);
+    lh.setUint32(14,crc,true);lh.setUint32(18,n,true);lh.setUint32(22,n,true);lh.setUint16(26,nm.length,true);
+    parts.push(lh.buffer,nm,f.data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(12,dt,true);ch.setUint16(14,dd,true);
+    ch.setUint32(16,crc,true);ch.setUint32(20,n,true);ch.setUint32(24,n,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cen.push(ch.buffer,nm);
+    off+=30+nm.length+n;
+  }
+  let cs=0;for(const c of cen) cs+=c.byteLength;
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,e.buffer],{type:'application/zip'});
+}
+let zipping=false;
+const u32be=n=>new Uint8Array([n>>>24,(n>>>16)&255,(n>>>8)&255,n&255]);
+function pngChunk(type,data){
+  const body=new Uint8Array(4+data.length);
+  body.set(new TextEncoder().encode(type),0);body.set(data,4);
+  const out=new Uint8Array(12+data.length);
+  out.set(u32be(data.length),0);out.set(body,4);out.set(u32be(crc32(body)),8+data.length);
+  return out;
+}
+const deflate=async d=>new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+async function pngRgb(rgb,W,H){
+  const rb=W*3;
+  const build=f=>{
+    const out=new Uint8Array((rb+1)*H);
+    for(let y=0;y<H;y++){
+      const o=y*(rb+1),r=y*rb;
+      out[o]=f;
+      if(f===0) out.set(rgb.subarray(r,r+rb),o+1);
+      else for(let i=0;i<rb;i++) out[o+1+i]=rgb[r+i]-(i>=3?rgb[r+i-3]:0);
+    }
+    return out;
+  };
+  let idat=await deflate(build(0));
+  if(idat.length>rgb.length/20){const alt=await deflate(build(1));if(alt.length<idat.length) idat=alt;}
+  const ihdr=new Uint8Array(13);
+  ihdr.set(u32be(W),0);ihdr.set(u32be(H),4);ihdr[8]=8;ihdr[9]=2;
+  return new Blob([new Uint8Array([137,80,78,71,13,10,26,10]),pngChunk('IHDR',ihdr),pngChunk('IDAT',idat),pngChunk('IEND',new Uint8Array(0))],{type:'image/png'});
+}
+const canvasPng=c=>new Promise((ok,bad)=>c.toBlob(b=>b?ok(b):bad(new Error('png')),'image/png'));
+async function exportZip(){
+  const A=anim;
+  if(!A||!A.qmg||!A.ready||zipping||recording()) return;
+  zipping=true;clearSave();updateButtons();
+  el.recNote.textContent='Saving the zip frame by frame. This can take a minute, please wait.';el.recNote.hidden=false;
+  try{
+    const W=A.width,H=A.height;
+    const rgb=new Uint8Array(W*H*3);
+    let own=typeof CompressionStream==='function'&&typeof Response==='function',cv=null,cx=null,img=null,img32=null;
+    const total=A.parts.reduce((n,p)=>n+p.frames.length,0);
+    const files=[],lines=[W+' '+H+' '+A.fps];
+    let done=0;
+    for(let pi=0;pi<A.parts.length;pi++){
+      const part=A.parts[pi],s=part.frames[0].q.s;
+      const dec=new QmgDecoder(s.u8,s.info),dir='part'+pi,digits=Math.max(3,String(part.frames.length-1).length);
+      lines.push('p '+part.count+' 0 '+dir);
+      for(let i=0;i<part.frames.length;i++){
+        const src=dec.frame(i);
+        let png=null;
+        if(own){
+          try{
+            for(let k=0,j=0;k<src.length;k++){const v=QMG_LUT[src[k]];rgb[j++]=v&255;rgb[j++]=(v>>8)&255;rgb[j++]=(v>>16)&255;}
+            png=await pngRgb(rgb,W,H);
+          }catch(e){own=false;png=null;}
+        }
+        if(!png){
+          if(!cv){cv=document.createElement('canvas');cv.width=W;cv.height=H;cx=cv.getContext('2d');img=cx.createImageData(W,H);img32=new Uint32Array(img.data.buffer);}
+          for(let k=0;k<src.length;k++) img32[k]=QMG_LUT[src[k]];
+          cx.putImageData(img,0,0);
+          png=await canvasPng(cv);
+        }
+        files.push({name:dir+'/'+String(i).padStart(digits,'0')+'.png',data:new Uint8Array(await png.arrayBuffer())});
+        if(anim!==A) return;
+        const zp=Math.round(++done*100/total);
+        el.bZip.textContent='Saving zip… '+zp+'%';
+        barTo(done*100/total);
+      }
+    }
+    files.unshift({name:'desc.txt',data:new TextEncoder().encode(lines.join('\n')+'\n')});
+    const blob=zipStore(files);
+    R.url=URL.createObjectURL(blob);R.blob=blob;R.title='Zip saved';
+    R.name=saveStem()+'_bootanimation_'+stamp()+'.zip';
+    const size=blob.size<1048576?Math.max(1,Math.round(blob.size/1024))+' KB':(blob.size/1048576).toFixed(1)+' MB';
+    el.recNote.textContent='Boot animation zip · '+W+' × '+H+' · '+A.fps+' fps · '+total+' frames · '+size+(A.parts.length<2?' · only the '+(A.parts[0].count===0?'loop':'intro')+' is in this zip':'')+(A.damaged?' · some frames are damaged':'');
+    el.recNote.hidden=false;
+    autoSave();
+  }catch(e){
+    try{console.warn(e);}catch(x){}
+    if(anim===A) showDone('Could not save','The zip could not be created.');
+  }finally{
+    zipping=false;el.bZip.textContent='Save as zip';setBar(null);updateButtons();
+  }
 }
 
 async function videoConfigs(W,H,fps){
@@ -615,6 +1233,32 @@ async function encodeAudio(mix){
   if(err||!asc||!frames.length) return {note:'no sound: the AAC encoder gave no data'};
   return {rate:mix.rate,ch:2,asc,frames};
 }
+function planFrames(){
+  const keep=P;let k=0;
+  try{
+    P=newPlayer();P.gen=sequence();
+    const fps=anim.fps;
+    for(;;){
+      if(!P.ctrl.bootComplete&&k*1000/fps>=BOOT_MS){P.ctrl.bootComplete=true;P.ctrl.bootAt=k*1000/fps;}
+      const n=P.gen.next();
+      if(n.done) break;
+      if(n.value.k==='pause'){k+=n.value.n;continue;}
+      k++;
+      if(k>2e6) return 0;
+    }
+  }catch(e){k=0;}
+  finally{P=keep;}
+  return k;
+}
+async function needFrame(fr,job){
+  for(let t=0;t<4;t++){
+    if(fr.bmp) return true;
+    if(t){fr.err=false;await sleep(150*t);}
+    await decodeNow(fr);
+    if(job.cancel) throw new Error('cancelled');
+  }
+  return !!fr.bmp;
+}
 async function recordOffline(job,cand){
   const W=el.cv.width,H=el.cv.height,fps=anim.fps,cfg=cand.cfg,vp9=cand.kind==='vp9';
   const vs=[];let vdesc=null,err=null;
@@ -632,7 +1276,7 @@ async function recordOffline(job,cand){
     P=newPlayer();P.gen=sequence();
     const gop=Math.max(1,Math.round(fps)),hold=Math.round(HOLD_MS*fps/1000);
     const starts=[];
-    let k=0,count=0;
+    let k=0,count=0,bad=0;
     for(;;){
       if(job.cancel) throw new Error('cancelled');
       if(err) throw err;
@@ -642,8 +1286,7 @@ async function recordOffline(job,cand){
       const ev=n.value;
       if(ev.k==='pause'){k+=ev.n;continue;}
       const part=anim.parts[ev.pi],fr=part.frames[ev.fi];
-      if(!fr.bmp&&!fr.err) await decodeNow(fr);
-      if(job.cancel) throw new Error('cancelled');
+      if(!(await needFrame(fr,job))) bad++;
       draw(part,fr);
       P.cur={pi:ev.pi,r:ev.r,fi:ev.fi};fr.used=++anim.seq;
       if(anim.mode==='stream') prefetch();
@@ -651,7 +1294,7 @@ async function recordOffline(job,cand){
       const vf=new VideoFrame(el.cv,{timestamp:Math.round(k*1e6/fps),duration:Math.round(1e6/fps)});
       enc.encode(vf,{keyFrame:count%gop===0});
       vf.close();
-      count++;k++;R.vt=k/fps;
+      count++;k++;R.vt=k/fps;updateRecUI();
       while(enc.encodeQueueSize>4){
         await new Promise(r=>{enc.ondequeue=()=>{enc.ondequeue=null;r();};setTimeout(r,40);});
         if(err) throw err;if(job.cancel) throw new Error('cancelled');
@@ -659,14 +1302,27 @@ async function recordOffline(job,cand){
       if(count===60){if(!vs.length) throw new Error('the encoder gave no output');if(!vp9&&!vdesc) throw new Error('the encoder gave no codec description');}
       if((count&3)===0) await sleep(0);
     }
-    const endTick=k+hold;
+    for(let i=0;i<hold;i++){
+      if(job.cancel) throw new Error('cancelled');
+      if(err) throw err;
+      const vf=new VideoFrame(el.cv,{timestamp:Math.round(k*1e6/fps),duration:Math.round(1e6/fps)});
+      enc.encode(vf,{keyFrame:count%gop===0});
+      vf.close();
+      count++;k++;R.vt=k/fps;updateRecUI();
+      while(enc.encodeQueueSize>4){
+        await new Promise(r=>{enc.ondequeue=()=>{enc.ondequeue=null;r();};setTimeout(r,40);});
+        if(err) throw err;
+      }
+    }
+    const endTick=k;
     await enc.flush();
     if(err) throw err;
     if((!vp9&&!vdesc)||!vs.length) throw new Error('the encoder gave no usable video');
     let audio=null,note='';
+    if(bad) note=bad+(bad===1?' frame':' frames')+' could not be decoded and show as black.';
     if(starts.length){
       const a=await encodeAudio(mixAudio(starts,endTick/fps));
-      if(a.frames) audio=a;else note=a.note;
+      if(a.frames) audio=a;else note=(note?note+' · ':'')+a.note;
     }
     P.finished=true;P.running=false;
     R.stat={frames:vs.length,endTick,audio:!!audio,codec:cfg.codec,bitrate:cfg.bitrate};
@@ -674,30 +1330,46 @@ async function recordOffline(job,cand){
   }finally{try{enc.close();}catch(e){}}
 }
 async function startRec(){
-  if(!anim||!anim.ready||recording()) return;
+  if(!anim||!anim.ready||recording()||zipping) return;
   if(!canRecord()){el.recNote.textContent='This browser cannot record video.';el.recNote.hidden=false;return;}
   ensureAudio();
+  let why='';
   if(hasWebCodecs()){
+    cancelAnimationFrame(P.raf);stopAudio();
+    P=newPlayer();
+    ctx.fillStyle='#000';ctx.fillRect(0,0,el.cv.width,el.cv.height);
     const job={cancel:false};R.job=job;R.vt=0;
+    R.total=planFrames()+Math.round(HOLD_MS*anim.fps/1000);
     beginRecUI('Recording '+el.cv.width+' × '+el.cv.height+' frame by frame. Keep this screen on, it saves by itself when done.');
     let res=null;const fails=[];
     try{
       const info=await videoConfigs(el.cv.width,el.cv.height,anim.fps);
-      for(const cand of info.list){
-        if(job.cancel||R.job!==job) return;
-        try{res=await recordOffline(job,cand);}
-        catch(e){
+      if(!info.list.length) why='no video encoder offered for this size';
+      for(let round=0;round<2&&!res&&info.list.length;round++){
+        if(round){
           if(job.cancel||R.job!==job) return;
-          console.warn('Frame-exact recording failed with '+cand.cfg.codec+':',e);
-          if(cand.kind==='h264') fails.push(String((e&&e.message)||e).slice(0,80));
-          R.vt=0;
+          el.recNote.textContent='The first try failed ('+why+'). Trying again, frame by frame.';
+          await sleep(600);
         }
-        if(res) break;
+        for(const cand of info.list){
+          if(job.cancel||R.job!==job) return;
+          try{res=await recordOffline(job,cand);}
+          catch(e){
+            if(job.cancel||R.job!==job) return;
+            console.warn('Frame-exact recording failed with '+cand.cfg.codec+':',e);
+            why=String((e&&e.message)||e).slice(0,80);
+            if(cand.kind==='h264') fails.push(why);
+            R.vt=0;
+          }
+          if(res) break;
+        }
       }
     }catch(e){
       if(job.cancel||R.job!==job) return;
+      why=String((e&&e.message)||e).slice(0,80);
     }
     if(job.cancel||R.job!==job) return;
+    if(res){R.fin=true;setBar(100,150);el.recPill.textContent='REC 100%';el.bRec.textContent='Recording… 100%';await sleep(450);if(job.cancel||R.job!==job) return;}
     R.job=null;
     if(res){
       let note=res.note||'';
@@ -705,8 +1377,9 @@ async function startRec(){
       finishRecording(res.blob,res.ext,res.secs,note);return;
     }
     endRecUI();
+    why=why||'unknown reason';
   }
-  startLive();
+  startLive(why);
 }
 
 function recFrame(){
@@ -729,8 +1402,12 @@ function pickRecorder(stream,bps,withAudio){
   try{return {rec:new MediaRecorder(stream),mime:'',ext:'webm'};}catch(e){}
   return null;
 }
-function startLive(){
-  if(!hasLiveCapture()){el.recNote.textContent='This browser cannot record video.';el.recNote.hidden=false;return;}
+function liveFail(msg){
+  el.recNote.textContent=msg;el.recNote.hidden=false;
+  if(anim&&!P.running&&!P.finished) start();
+}
+function startLive(why){
+  if(!hasLiveCapture()){liveFail(why?'Recording failed: '+why+'.':'This browser cannot record video.');return;}
   const W=el.cv.width,H=el.cv.height;
   let stream=el.cv.captureStream(0);
   let track=stream.getVideoTracks()[0];
@@ -743,16 +1420,16 @@ function startLive(){
   }
   R.bps=Math.round(Math.min(80e6,Math.max(8e6,W*H*anim.fps*0.5)));
   const pick=pickRecorder(stream,R.bps,!!R.dest);
-  if(!pick){el.recNote.textContent='This browser cannot record video.';el.recNote.hidden=false;return;}
-  R.stream=stream;R.track=track;R.chunks=[];R.discard=false;R.stopping=false;R.mime=pick.mime;R.ext=pick.ext;
+  if(!pick){liveFail(why?'Recording failed: '+why+'.':'This browser cannot record video.');return;}
+  R.total=0;R.stream=stream;R.track=track;R.chunks=[];R.discard=false;R.stopping=false;R.mime=pick.mime;R.ext=pick.ext;
   const rec=pick.rec;
   rec.ondataavailable=e=>{if(e.data&&e.data.size) R.chunks.push(e.data);};
   rec.onstop=()=>onRecStop(rec);
   rec.onerror=()=>{R.discard=true;try{rec.stop();}catch(e){}};
   R.rec=rec;
-  try{rec.start();}catch(e){R.rec=null;el.recNote.textContent='Could not start recording: '+(e&&e.message||e);el.recNote.hidden=false;return;}
+  try{rec.start();}catch(e){R.rec=null;liveFail('Could not start recording: '+(e&&e.message||e));return;}
   R.t0=performance.now();
-  beginRecUI('Recording live at '+W+' × '+H+' (this browser cannot render frame by frame, so quality depends on the device). Keep this tab open and visible until it finishes.');
+  beginRecUI((why?'Frame by frame recording failed here ('+why+'). Recording live at ':'Recording live at ')+W+' × '+H+(why?' instead':' (this browser cannot render frame by frame')+', so quality depends on the device'+(why?'':')')+'. Keep this tab open and visible until it finishes.');
   start();
 }
 function stopRec(){
@@ -777,18 +1454,30 @@ function onRecStop(rec){
   const blob=keep?new Blob(R.chunks,{type:(R.mime||'video/webm').split(';')[0]}):null;
   try{if(R.stream) R.stream.getTracks().forEach(t=>t.stop());}catch(e){}
   R.rec=null;R.stream=null;R.track=null;R.dest=null;R.chunks=[];R.stopping=false;
+  if(blob&&R.ext==='webm'){fixWebmDuration(blob,secs*1000).then(b=>finishRecording(b,'webm',secs,''));return;}
   finishRecording(blob,R.ext,secs,'');
 }
 
 function updateButtons(){
+  syncGpu();
   const rec=recording();
   el.bPause.textContent=P.paused?'Play':'Pause';
   el.bPause.disabled=!P.running||rec;
   el.bRestart.disabled=rec;
   el.rsBtn.disabled=rec;
-  el.bRec.disabled=!anim||!anim.ready||rec||!canRecord();
+  el.bRec.disabled=!anim||!anim.ready||rec||zipping||!canRecord();
+  el.bZip.hidden=!(anim&&anim.qmg);
+  el.bZip.disabled=!anim||!anim.ready||rec||zipping;
   if(!canRecord()) el.bRec.title='Recording is not supported in this browser';
+  const busy=rec||zipping;
+  document.body.classList.toggle('isrec',rec);document.body.classList.toggle('iszip',zipping);
+  el.drop.classList.toggle('locked',busy);
+  el.file.disabled=busy;
+  el.busyNote.hidden=!busy;
+  document.querySelectorAll('.foot a').forEach(a=>{a.classList.toggle('off',busy);a.setAttribute('aria-disabled',busy?'true':'false');a.tabIndex=busy?-1:0;});
 }
+document.querySelector('.foot').addEventListener('click',e=>{if((recording()||zipping)&&e.target.closest('a')) e.preventDefault();},true);
+window.addEventListener('beforeunload',e=>{if(recording()||zipping){e.preventDefault();e.returnValue='';}});
 function setLoading(on,txt,frac){
   el.loading.hidden=!on;
   if(on){el.loadTxt.textContent=txt||'';el.barFill.style.width=Math.round((frac||0)*100)+'%';}
@@ -798,7 +1487,7 @@ function hideMsg(){el.msg.hidden=true;}
 function applyLayout(){
   const W=anim.width,H=anim.height;
   const cw=W+(W&1),ch=H+(H&1);
-  el.cv.width=cw;el.cv.height=ch;
+  el.cv.width=cw;el.cv.height=ch;el.cvgl.width=cw;el.cvgl.height=ch;
   ctx=el.cv.getContext('2d',{alpha:false});
   ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);
   el.screen.style.setProperty('--ar',cw+' / '+ch);
@@ -809,40 +1498,61 @@ function applyLayout(){
   el.stageSec.hidden=false;
 }
 
-async function loadFile(file){
+async function loadFiles(files){
+  files=Array.from(files);
+  if(!files.length||recording()||zipping) return;
   const id=++loadId;
   unloadAnim();hideMsg();clearSave();
-  el.dropSub.textContent='Reading '+file.name+'…';
+  el.dropSub.textContent='Reading '+(files.length>1?files.length+' files':files[0].name)+'…';
   try{
     ensureAudio();
-    const u8=new Uint8Array(await file.arrayBuffer());
-    const loc=locate(zipEntries(u8));
-    const descText=new TextDecoder().decode(await zipData(u8,loc.descEntry));
-    const desc=parseDesc(descText);
-    collectParts(desc,loc.base,loc.clean);
-    const used=[loc.descEntry];
-    for(const p of desc.parts){used.push(...p.files);if(p.trimEntry) used.push(p.trimEntry);if(p.audioEntry) used.push(p.audioEntry);}
-    const packed=used.filter(e=>e.method!==0).length;
-    let total=0;
-    for(const p of desc.parts){
-      let trims=null;
-      if(p.trimEntry){try{trims=parseTrim(new TextDecoder().decode(await zipData(u8,p.trimEntry)));}catch(e){}}
-      p.frames=p.files.map((e,i)=>{const t=trims&&trims[i];return{e,name:baseName(e.name),bmp:null,loading:null,err:false,used:0,tx:t?t.x:0,ty:t?t.y:0,tw:t?t.w:desc.width,th:t?t.h:desc.height};});
-      total+=p.frames.length;
-      if(p.audioEntry&&actx){
-        try{const d=await zipData(u8,p.audioEntry);p.audioBuf=await actx.decodeAudioData(d.slice().buffer);}catch(e){}
+    const isQ=await Promise.all(files.map(async f=>{const b=new Uint8Array(await f.slice(0,2).arrayBuffer());return b[0]===0x51&&b[1]===0x4d;}));
+    const qf=files.filter((f,i)=>isQ[i]);
+    if(qf.length&&qf.length<files.length) throw userErr('Choose a zip or QMG files, not both.');
+    let desc,u8=null,name,title,size,used=[],packed=0,total=0,look=LOOKAHEAD,hint='tap to load another file';
+    if(qf.length){
+      const srcs=await qmgSources(qf);
+      if(id!==loadId) return;
+      desc=qmgDesc(srcs);
+      name=srcs.map(s=>s.name.replace(/\.cover$/i,'').replace(/\.qmg$/i,'')).join('+');title=srcs.map(s=>s.name).join(' + ');size=srcs.reduce((n,s)=>n+s.size,0);look=QMG_LOOK;
+      if(srcs.length<2) setNote(srcs[0].loop?'Note: only the loop is attached. Tap again and select the intro.':'Note: only the intro is attached. Tap again and upload the loop.');
+      for(const p of desc.parts) total+=p.frames.length;
+    }else{
+      lastQmg=null;
+      const file=files[0];
+      name=title=file.name;size=file.size;
+      u8=new Uint8Array(await file.arrayBuffer());
+      const loc=locate(zipEntries(u8));
+      const descText=new TextDecoder().decode(await zipData(u8,loc.descEntry));
+      desc=parseDesc(descText);
+      collectParts(desc,loc.base,loc.clean);
+      used=[loc.descEntry];
+      for(const p of desc.parts){used.push(...p.files);if(p.trimEntry) used.push(p.trimEntry);if(p.audioEntry) used.push(p.audioEntry);}
+      packed=used.filter(e=>e.method!==0).length;
+      for(const p of desc.parts){
+        let trims=null;
+        if(p.trimEntry){try{trims=parseTrim(new TextDecoder().decode(await zipData(u8,p.trimEntry)));}catch(e){}}
+        p.frames=p.files.map((e,i)=>{const t=trims&&trims[i];return{e,name:baseName(e.name),bmp:null,loading:null,err:false,used:0,tx:t?t.x:0,ty:t?t.y:0,tw:t?t.w:desc.width,th:t?t.h:desc.height};});
+        total+=p.frames.length;
+        if(p.audioEntry&&actx){
+          try{const d=await zipData(u8,p.audioEntry);p.audioBuf=await actx.decodeAudioData(d.slice().buffer);}catch(e){}
+        }
       }
+      if(!total) throw new Error('No frames found. Expected part folders (as listed in desc.txt) containing PNG or JPG files.');
     }
-    if(!total) throw new Error('No frames found. Expected part folders (as listed in desc.txt) containing PNG or JPG files.');
     if(id!==loadId) return;
-    anim=Object.assign(desc,{u8,name:file.name,ready:false,decoded:new Set(),inflight:0,seq:0,mode:'stream',bpf:0,cacheMax:60,
+    anim=Object.assign(desc,{u8,name,ready:false,decoded:new Set(),inflight:0,seq:0,mode:'stream',bpf:0,cacheMax:60,look,qmg:qf.length>0,
       hasAudio:desc.parts.some(p=>p.audioBuf)});
     P=newPlayer();
     applyLayout();
-    if(packed) showMsg('Warning: this zip is compressed ('+packed+' of '+used.length+' files). Android needs compression level 0 (store only), so it may not play on a real phone.',true);
+    anim.gpu=anim.qmg&&!(anim.width&1)&&!(anim.height&1)&&total*anim.width*anim.height*4>PRELOAD_BUDGET&&glInit()&&Math.max(anim.width,anim.height)<=G.gl.getParameter(G.gl.MAX_TEXTURE_SIZE);
+    syncGpu();
+    if(!(anim.qmg&&anim.parts.length<2)) hideNote();
+    const warns=desc.warnings.slice();
+    if(packed) warns.unshift('Warning: this zip is compressed ('+packed+' of '+used.length+' files). Android needs compression level 0 (store only), so it may not play on a real phone.');
     el.drop.classList.add('compact');
-    el.dropTitle.textContent=file.name;
-    el.dropSub.textContent=(file.size/1048576).toFixed(1)+' MB · '+desc.width+'×'+desc.height+' @ '+desc.fps+' fps · tap to load another zip';
+    el.dropTitle.textContent=title;
+    el.dropSub.textContent=(size/1048576).toFixed(1)+' MB · '+desc.width+'×'+desc.height+' @ '+desc.fps+' fps · '+hint;
     setLoading(true,'Decoding frames…',0);
     updateButtons();
 
@@ -853,13 +1563,20 @@ async function loadFile(file){
     const bw=first.bmp?first.bmp.width:desc.width,bh=first.bmp?first.bmp.height:desc.height;
     anim.bpf=bw*bh*4;
     anim.mode=total*anim.bpf<=PRELOAD_BUDGET?'preload':'stream';
-    anim.cacheMax=Math.max(LOOKAHEAD+8,Math.floor(STREAM_BUDGET/anim.bpf));
+    if(anim.gpu&&anim.mode!=='stream'){anim.gpu=false;syncGpu();}
+    if(anim.gpu){await pickPath(id);if(id!==loadId) return;}
+    anim.cacheMax=Math.max(anim.look+8,Math.floor(STREAM_BUDGET/anim.bpf));
+    if(!anim.qmg){
+      const unpadded=anim.parts.filter(p=>new Set(p.frames.map(f=>f.name.replace(/\.[^.]*$/,'')).filter(n=>/^\d+$/.test(n)).map(n=>n.length)).size>1);
+      if(unpadded.length) warns.push('Frame names in '+unpadded.map(p=>'"'+p.path+'"').slice(0,3).join(', ')+' are not zero-padded (like 001.png), so the order on a phone may be wrong.');
+    }
+    if(warns.length) showMsg(warns.join('\n'),true);
 
     let list;
     if(anim.mode==='preload'){
       list=[];for(const p of anim.parts) for(const f of p.frames) list.push(f);
     }else{
-      list=predict({pi:firstIdx,r:0,fi:-1},LOOKAHEAD).map(([a,b])=>anim.parts[a].frames[b]);
+      list=predict({pi:firstIdx,r:0,fi:-1},anim.look).map(([a,b])=>anim.parts[a].frames[b]);
       list.unshift(first);
     }
     await preload(list,(d,t)=>{if(id===loadId) setLoading(true,'Decoding frames… '+d+' / '+t,d/t);});
@@ -870,10 +1587,10 @@ async function loadFile(file){
   }catch(err){
     if(id!==loadId) return;
     setLoading(false);
-    if(!anim) el.stageSec.hidden=true;
-    el.dropSub.textContent='Choose another zip';
+    if(!anim){el.stageSec.hidden=true;el.drop.classList.remove('compact');el.dropTitle.textContent='Choose a .zip or .qmg file';setNote('');}
+    el.dropSub.textContent='Choose another file';
     try{console.warn(err);}catch(e){}
-    showMsg('Not a valid boot animation file.');
+    showMsg(err&&err.show?err.message:'Not a valid boot animation file.');
   }
 }
 
@@ -911,15 +1628,54 @@ async function toggleFs(){
 document.addEventListener('fullscreenchange',updateFs);
 document.addEventListener('webkitfullscreenchange',updateFs);
 
-el.file.addEventListener('change',()=>{const f=el.file.files[0];if(f)loadFile(f);el.file.value='';});
+el.file.addEventListener('change',()=>{const fl=Array.from(el.file.files);el.file.value='';if(fl.length)loadFiles(fl);});
 el.drop.addEventListener('click',ensureAudio);
 ['dragenter','dragover'].forEach(t=>window.addEventListener(t,e=>{e.preventDefault();el.drop.classList.add('over');}));
 ['dragleave','drop'].forEach(t=>window.addEventListener(t,e=>{e.preventDefault();if(t==='drop'||e.target===document.documentElement)el.drop.classList.remove('over');}));
-window.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)loadFile(f);});
+window.addEventListener('drop',e=>{const fl=e.dataTransfer?Array.from(e.dataTransfer.files):[];if(fl.length)loadFiles(fl);});
+let inBusy=false;
+async function readPending(){
+  const parts=[];let n=0;
+  for(let k=1;;k++){
+    const c=Android.pendChunk();
+    if(c==null||c==='!') return null;
+    if(!c) break;
+    const b=atob(c),u=new Uint8Array(b.length);
+    for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i);
+    parts.push(u);n+=u.length;
+    if(k%6===0){el.dropSub.textContent='Reading… '+(n/1048576).toFixed(1)+' MB';await new Promise(r=>setTimeout(r,0));}
+  }
+  return n?parts:null;
+}
+async function incoming(){
+  if(!(window.Android&&Android.pending)||inBusy) return;
+  let name=null;
+  try{name=Android.pending();}catch(e){}
+  if(!name) return;
+  inBusy=true;
+  const before=el.dropSub.textContent;
+  try{
+    if(recording()||zipping){showMsg('Wait until the recording or zip is finished, then open the file again.',true);return;}
+    name=String(name);
+    name=name.slice(Math.max(name.lastIndexOf('/'),name.lastIndexOf(':'))+1)||'file';
+    hideMsg();
+    el.dropSub.textContent='Reading '+name+'…';
+    let parts=null;
+    try{if(Android.pendOpen()) parts=await readPending();}catch(e){parts=null;}
+    if(!parts){el.dropSub.textContent=before;showMsg('Could not open that file.');return;}
+    await loadFiles([new File(parts,name)]);
+  }finally{
+    try{Android.pendDone();}catch(e){}
+    inBusy=false;
+  }
+}
+window.__incoming=incoming;
+incoming();
 el.bRestart.onclick=restart;
 el.rsBtn.onclick=e=>{e.stopPropagation();restart();poke();};
 el.bPause.onclick=togglePause;
 el.bRec.onclick=startRec;
+el.bZip.onclick=exportZip;
 if(window.Android) el.dropSub.textContent='Tap to choose the zip file.';
 el.fsBtn.onclick=e=>{e.stopPropagation();toggleFs();};
 ['mousemove','touchstart','pointerdown'].forEach(t=>el.screen.addEventListener(t,poke,{passive:true}));
