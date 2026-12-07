@@ -10,10 +10,9 @@ Get the APK from the [Releases page](../../releases/latest).
 
 - Needs Android 5.0 or newer.
 - No permissions and no internet access.
-- About 4.5 MB. It carries native code for arm64-v8a, armeabi-v7a, x86 and x86_64.
-- Installs over older versions (same package name and signing key).
+- It carries native code for arm64-v8a, armeabi-v7a, x86 and x86_64.
 
-Version 4.0 is a native app written in Rust. Earlier versions were this web page running inside an app. See the release notes for everything that changed.
+Version 4.0 is a native app written in Rust. Earlier versions were this web page running inside an app. Check release notes for everything that changed.
 
 ## Why this exists
 
@@ -23,7 +22,7 @@ Most boot animation previewers get stuck on a looping part, because they wait fo
 
 - Reads `desc.txt` and plays the parts and loops in order
 - Uses the frame rate from the file and doesn't skip frames
-- Plays Samsung `.qmg` animations: pick the intro and the loop. They are paired by their frames, not by file names
+- Plays Samsung `.qmg` animations: pick the intro and the loop.
 - Plays the boot sound from `audio.wav` in a part folder, in the preview and in the recording
 - Portrait animations (e.g. 720x1280) are shown in a phone-shaped frame
 - Landscape and square animations (e.g. 1920x1080) are shown in a box-shaped frame
@@ -44,7 +43,7 @@ Everything runs on your device. Your files are read locally and are never upload
 ## Usage
 
 1. Install the APK.
-2. Open the app and choose your `bootanimation.zip` or `.qmg`.
+2. Open the app and choose your `.zip` or `.qmg`.
 3. Watch it play, or tap Record to save a video, or Save as zip to export a `.qmg`.
 
 ## Don't want to install an app?
