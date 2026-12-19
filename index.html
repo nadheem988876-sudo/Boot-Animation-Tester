@@ -16,8 +16,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Boot Animation Tester","url":"https://nadheem988876-sudo.github.io/Boot-Animation-Tester/","description":"Preview an Android bootanimation.zip or a Samsung .qmg in your browser. No flashing, no rebooting. Free and private.","applicationCategory":"MultimediaApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":"https://github.com/nadheem988876-sudo/Boot-Animation-Tester"}</script>
 <style>
 :root{--bg:#14102b;--panel:#1f1944;--tonal:#2a2359;--tonal-hi:#372f74;--foot:#221c4b;--line:#2c2559;--text:#f1effa;--muted:#b9b4d9;--lav:#cfc2ff;--lav-hi:#b5a5f2;--ink:#1c1240;--accent:#7b5cf0;--rec:#e5484d;
-  --maxh:max(260px,calc(100vh - 470px))}
-@supports (height:1svh){:root{--maxh:max(260px,calc(100svh - 470px))}}
+  --maxh:max(230px,calc(100vh - 540px))}
+@supports (height:1svh){:root{--maxh:max(230px,calc(100svh - 540px))}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;min-height:100%}
@@ -1010,7 +1010,7 @@ function updateRecUI(){
 function beginRecUI(note){
   clearSave();holdAwake();R.pc=-1;R.fin=false;
   el.recPill.hidden=false;el.bRec.classList.add('on');
-  el.recNote.textContent=note;el.recNote.hidden=false;
+  el.recNote.textContent=note;el.recNote.hidden=!note;
   clearInterval(R.timer);R.timer=setInterval(updateRecUI,200);
   updateRecUI();updateButtons();
 }
@@ -1179,7 +1179,7 @@ async function exportZip(){
   if(!A||!A.qmg||!A.ready||zipping||recording()) return;
   zipping=true;clearSave();updateButtons();
   el.recPill.textContent='Saving 0%';el.recPill.classList.add('save');el.recPill.hidden=false;el.bZip.classList.add('on');
-  el.recNote.textContent='Saving the zip frame by frame. This can take a minute, please wait.';el.recNote.hidden=false;
+  el.recNote.hidden=true;
   try{
     const W=A.width,H=A.height;
     const rgb=new Uint8Array(W*H*3);
@@ -1412,7 +1412,7 @@ async function startRec(){
     const job={cancel:false};R.job=job;R.vt=0;
     R.total=planFrames()+Math.round(HOLD_MS*anim.fps/1000);
     const rd=recDims(el.cv.width,el.cv.height);
-    beginRecUI('Recording '+rd[0]+' × '+rd[1]+' frame by frame. Keep this screen on, it saves by itself when done.');
+    beginRecUI('');
     let res=null;const fails=[];
     try{
       const info=await videoConfigs(rd[0],rd[1],anim.fps);
