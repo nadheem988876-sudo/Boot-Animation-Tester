@@ -124,12 +124,12 @@ h1 svg{flex:none;width:clamp(34px,11.7vw,46px);height:auto;display:block}
   <h1><svg viewBox='0 0 192 192' aria-hidden='true'><rect width='192' height='192' rx='50' fill='#1c1638'/><circle cx='96' cy='96' r='66' fill='#9361ff'/><circle cx='96' cy='96' r='53' fill='#14112a'/><path d='M80 72v48l44-24z' fill='#f3eeff' stroke='#f3eeff' stroke-width='6' stroke-linejoin='round'/></svg>Boot Animation Tester</h1>
 
   <label class="drop" id="drop">
-    <input type="file" id="file" multiple accept=".zip,.qmg,.cover,application/zip,application/x-zip-compressed">
+    <input type="file" id="file" accept=".zip,.qmg,.cover,application/zip,application/x-zip-compressed">
     <span class="dropico" aria-hidden="true"><svg viewBox="0 0 22 24" fill="none" stroke="#cfc2ff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 2h9l6 6v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M13 2v6h6"/></svg></span>
     <b id="dropTitle">Choose a .zip or .qmg file</b>
     <span id="dropSub">or drop it on this page.</span>
   </label>
-  <p class="howto" id="howto">Note: A Samsung boot animation has 2 files, one intro and one loop. Attach both to get the full animation.</p>
+  <p class="howto" id="howto" hidden></p>
   <div class="msg" id="msg" hidden></div>
 
   <section id="stageSec" hidden>
@@ -224,9 +224,9 @@ function zipEntries(u8){
     const flags=dv.getUint16(p+8,true),method=dv.getUint16(p+10,true);
     const csize=dv.getUint32(p+20,true),usize=dv.getUint32(p+24,true);
     const nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true);
-    const lho=dv.getUint32(p+42,true);
+    const lho=dv.getUint32(p+42,true),crc=dv.getUint32(p+16,true);
     const name=td.decode(u8.subarray(p+46,p+46+nl)).replace(/\\/g,'/');
-    out.push({name,method,csize,usize,lho,flags,dir:name.endsWith('/')});
+    out.push({name,method,crc,csize,usize,lho,flags,dir:name.endsWith('/')});
     p+=46+nl+xl+cl;
   }
   return out;
@@ -733,8 +733,7 @@ function mixAudio(starts,seconds){
 
 const el={};
 ['drop','file','dropTitle','dropSub','msg','stageSec','device','screen','cv','cvgl','rsBtn','fsBtn','recPill','loading','barFill','loadTxt','bRestart','bPause','bRec','bZip','recNote','done','doneTitle','doneSub','doneOk','howto','busyNote','pbar','pbarFill'].forEach(id=>el[id]=document.getElementById(id));
-const NOTE=el.howto.textContent;
-const setNote=t=>{el.howto.textContent=t||NOTE;el.howto.hidden=false;};
+const setNote=t=>{el.howto.textContent=t||'';el.howto.hidden=!t;};
 const hideNote=()=>{el.howto.hidden=true;};
 const fmt=ms=>{const s=Math.max(0,ms)/1000;return Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0');};
 
@@ -1581,7 +1580,7 @@ function applyLayout(){
   el.screen.style.setProperty('--ar',cw+' / '+ch);
   el.screen.style.setProperty('--arn',String(cw/ch));
   el.stageSec.hidden=false;poke();
-  if(isFs()) updateFs(); // a file opened in fullscreen: lock the orientation to the new animation
+  if(isFs()) updateFs();
 }
 
 let loadingFile=false;
@@ -1602,7 +1601,7 @@ async function loadFilesNow(files){
     const isQ=await Promise.all(files.map(async f=>{const b=new Uint8Array(await f.slice(0,2).arrayBuffer());return b[0]===0x51&&b[1]===0x4d;}));
     const qf=files.filter((f,i)=>isQ[i]);
     if(qf.length&&qf.length<files.length) throw userErr('Choose a zip or QMG files, not both.');
-    let desc,u8=null,name,title,size,used=[],packed=0,total=0,look=LOOKAHEAD,hint='tap to load another file';
+    let desc,u8=null,name,title,size,used=[],packed=0,bad=0,nFrames=0,total=0,look=LOOKAHEAD,hint='tap to load another file';
     if(qf.length){
       const srcs=await qmgSources(qf);
       if(id!==loadId) return;
@@ -1622,6 +1621,7 @@ async function loadFilesNow(files){
       used=[loc.descEntry];
       for(const p of desc.parts){used.push(...p.files);if(p.trimEntry) used.push(p.trimEntry);if(p.audioEntry) used.push(p.audioEntry);}
       packed=used.filter(e=>e.method!==0).length;
+      for(const p of desc.parts) for(const e of p.files){nFrames++;if(e.method===0){try{if(crc32(await zipData(u8,e))!==e.crc) bad++;}catch(err){bad++;}}}
       for(const p of desc.parts){
         let trims=null;
         if(p.trimEntry){try{trims=parseTrim(new TextDecoder().decode(await zipData(u8,p.trimEntry)));}catch(e){}}
@@ -1643,6 +1643,7 @@ async function loadFilesNow(files){
     if(!(anim.qmg&&anim.parts.length<2)) hideNote();
     const warns=desc.warnings.slice();
     if(packed) warns.unshift('Warning: this zip is compressed ('+packed+' of '+used.length+' files). Android needs compression level 0 (store only), so it may not play on a real phone.');
+    if(bad) warns.unshift('Warning: '+bad+' of '+nFrames+' '+(nFrames===1?'frame':'frames')+' in the zip '+(bad===1?'is':'are')+' damaged.');
     el.drop.classList.add('compact');
     el.dropTitle.textContent=title;
     el.dropSub.textContent=(size/1048576).toFixed(1)+' MB · '+desc.width+'×'+desc.height+' @ '+desc.fps+' fps · '+hint;
@@ -1773,7 +1774,6 @@ if(window.Android) el.dropSub.textContent='Tap to choose the zip file.';
 el.fsBtn.onclick=e=>{e.stopPropagation();toggleFs();};
 let wasIdle=false;
 ['mousemove','touchstart','pointerdown','focusin'].forEach(t=>el.screen.addEventListener(t,()=>{if(t==='pointerdown'){wasIdle=el.screen.classList.contains('idle');setTimeout(()=>{wasIdle=false;},500);}poke();},{passive:true}));
-// a tap while the icons are hidden only brings them back
 el.screen.addEventListener('click',e=>{if(wasIdle){wasIdle=false;e.stopPropagation();e.preventDefault();}},true);
 window.addEventListener('keydown',e=>{
   if(!anim||e.ctrlKey||e.metaKey||e.altKey) return;
