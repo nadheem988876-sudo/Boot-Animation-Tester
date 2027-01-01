@@ -30,8 +30,8 @@ Most boot animation previewers get stuck on a looping part, because they wait fo
 - Fullscreen mode with a restart button (top left) and an exit button (top right)
 - Open with from a file manager works for `.zip` and `.qmg` files
 - **Record**: plays the whole boot and saves it as an H.264 MP4. The file is named `<name>_recording_<date>-<time>.mp4`
-  - App: records at up to 1080p. On Android 10 and newer it goes to your Download folder; on Android 5 to 9 the app asks where to save
-  - Web: records at up to 1080p (1920x1080 or 1080x1920) and never scales up
+- App: records at up to 1080p. On Android 10 and newer it goes to your Download folder; on Android 5 to 9 the app asks where to save
+- Web: records at up to 1080p (1920x1080 or 1080x1920) and never scales up
 - **Save as zip**: turns a `.qmg` into a `bootanimation.zip` of PNG frames with a `desc.txt`, named `<name>_bootanimation_<date>-<time>.zip`
 
 
