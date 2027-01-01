@@ -12,7 +12,7 @@ Get the APK from the [Releases page](../../releases/latest).
 - No permissions and no internet access.
 - It carries native code for arm64-v8a, armeabi-v7a, x86 and x86_64.
 
-Version 4.0 is a native app written in Rust. Earlier versions were this web page running inside an app. Check release notes for everything that changed.
+Version 4.0 is a native app written in Rust. Earlier versions were web page running inside an app. Check release notes for everything that changed.
 
 ## Why this exists
 
@@ -30,11 +30,10 @@ Most boot animation previewers get stuck on a looping part, because they wait fo
 - Fullscreen mode with a restart button (top left) and an exit button (top right)
 - Open with from a file manager works for `.zip` and `.qmg` files
 - **Record**: plays the whole boot and saves it as an H.264 MP4. The file is named `<name>_recording_<date>-<time>.mp4`
-  - App: records at the largest size your phone can encode and play back. On Android 10 and newer it goes to your Download folder; on Android 5 to 9 the app asks where to save
+  - App: records at up to 1080p. On Android 10 and newer it goes to your Download folder; on Android 5 to 9 the app asks where to save
   - Web: records at up to 1080p (1920x1080 or 1080x1920) and never scales up
 - **Save as zip**: turns a `.qmg` into a `bootanimation.zip` of PNG frames with a `desc.txt`, named `<name>_bootanimation_<date>-<time>.zip`
 
-**Tip:** install the app on the phone you are making the boot animation for. Recording uses that phone's own video encoder, so the size of the video depends on the phone.
 
 ## Privacy
 
